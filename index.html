@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宇宇的 AI 入门档案</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --accent: #2563eb;
+      --accent-soft: #eff4ff;
+      --tag: #eef2f6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171f;
+        --card: #1d212b;
+        --text: #eef1f6;
+        --muted: #a0a8b8;
+        --border: #2d3340;
+        --accent: #7aa2ff;
+        --accent-soft: #202b45;
+        --tag: #262c38;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; margin: 0 0 6px; font-weight: 600; }
+    .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+    section { margin-top: 28px; }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-block;
+      background: var(--tag);
+      color: var(--muted);
+      font-size: 12px;
+      border-radius: 6px;
+      padding: 1px 8px;
+      margin-bottom: 8px;
+    }
+    .log { border-left: 2px solid var(--border); padding-left: 18px; }
+    .entry { position: relative; margin-bottom: 18px; }
+    .entry::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 9px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .date { font-size: 13px; color: var(--muted); }
+    .entry h3 { margin: 2px 0 4px; font-size: 15px; font-weight: 600; }
+    .entry p { margin: 0; color: var(--muted); font-size: 14px; }
+    ol.prompts { margin: 0; padding-left: 22px; }
+    ol.prompts li { margin-bottom: 10px; font-size: 14px; }
+    ol.prompts code {
+      background: var(--tag);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 13px;
+    }
+    ul.next { margin: 0; padding-left: 22px; color: var(--muted); font-size: 14px; }
+    ul.next li { margin-bottom: 8px; }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 560px) {
+      .hero { flex-direction: column; align-items: flex-start; padding: 24px; }
+      body { padding: 20px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 把下面的名字和介绍改成你自己的 -->
+    <header class="hero">
+      <div class="avatar">宇</div>
+      <div>
+        <span class="badge">AI 入门第 1 天</span>
+        <h1>宇宇的 AI 入门档案</h1>
+        <p>从零开始，把每天学到的东西记下来。这里是我在网上的第一个作品。</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>我的 AI 工具箱</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">日常对话</span>
+          <h3>ChatGPT</h3>
+          <p>问概念、改文字、陪我一起拆解不懂的东西。</p>
+        </div>
+        <div class="card">
+          <span class="tag">中文与性价比</span>
+          <h3>DeepSeek</h3>
+          <p>网页聊天免费；程序调用走 API，按用量计费。</p>
+        </div>
+        <div class="card">
+          <span class="tag">作品展厅</span>
+          <h3>GitHub</h3>
+          <p>放代码和笔记，这个网页就住在 GitHub Pages 上。</p>
+        </div>
+        <div class="card">
+          <span class="tag">编程助手</span>
+          <h3>Codex / Claude Code</h3>
+          <p>能读项目、改文件的 AI 助手，还能换用不同模型。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>学习日志</h2>
+      <div class="log">
+        <div class="entry">
+          <div class="date">2026-12-28</div>
+          <h3>搞懂了"为什么 YouTube 跟着 ChatGPT 一起换了账号"</h3>
+          <p>原来在 ChatGPT 点「使用 Google 登录」时，Google 会在浏览器里留一份登录凭证，YouTube、Gmail 这些自家服务都读它；但第三方网站仍要各自授权一次。</p>
+        </div>
+        <div class="entry">
+          <div class="date">2026-12-28</div>
+          <h3>分清了"网页免费"和"API 要钱"</h3>
+          <p>官网聊天免费是厂家补贴；程序调用的 API 按 Token 计费。工具是外壳，模型是大脑，钱可能付给其中任一层。</p>
+        </div>
+        <div class="entry">
+          <div class="date">2026-12-28</div>
+          <h3>做出了第一个公开网页</h3>
+          <p>用 GitHub Pages 发布了自己的 AI 入门档案，以后每次有新收获就来加一条。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>我常用的提问</h2>
+      <ol class="prompts">
+        <li><code>用大白话解释 X，举一个生活里的例子</code> —— 遇到新概念先这么问</li>
+        <li><code>把我这段笔记整理成清晰的条目</code> —— 把零散想法变整齐</li>
+        <li><code>我这个想法有哪些前提可能不对？</code> —— 让 AI 帮我挑毛病</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>下一步想做</h2>
+      <ul class="next">
+        <li>把这份档案发布到 GitHub Pages，拿到自己的网址</li>
+        <li>试着让 AI 帮我改一改这个页面的颜色和文字</li>
+        <li>攒够 7 天学习日志，再回来看看自己走了多远</li>
+      </ul>
+    </section>
+
+    <footer>
+      隐私提醒：这是公开网页，别把密码、验证码、电话和住址写进来。本页由 AI 陪我一起搭出来。
+    </footer>
+  </div>
+</body>
+</html>
